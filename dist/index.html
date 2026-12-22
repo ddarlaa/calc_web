@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f9f9f6">
+<title>Курсом — обмен валют в путешествии</title>
+<meta name="description" content="Сравните обмен в аэропорту, отеле и городе с учётом курсов, комиссий и расходов на дорогу. Получите пошаговый план обмена.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23213ffd'/%3E%3Cg transform='rotate(-30 20 20)' stroke='white' stroke-width='2' fill='none'%3E%3Cellipse cx='20' cy='20' rx='8' ry='18'/%3E%3Cpath d='M1 20H39M5 10H35M5 30H35'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script defer src="engine.js"></script>
+<script defer src="icons.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header id="top">
+  <div class="wrap masthead">
+    <a href="#top" class="brand" aria-label="Курсом, в начало">
+      <svg class="logo" viewBox="0 0 52 50" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+        <g transform="rotate(-29 25 25)">
+          <circle cx="25" cy="25" r="21"/><ellipse cx="25" cy="25" rx="9" ry="21"/>
+          <path d="M4 25H46M7 14Q25 19 43 14M7 36Q25 31 43 36"/>
+          <path d="M8 21C-13 23-2 36 30 33C45 32 59 26 45 22" transform="rotate(-4 25 25)" stroke-width="2" />
+        </g>
+        <path d="M42 2L44 8L50 10L44 12L42 18L40 12L34 10L40 8Z" stroke="var(--paper)" stroke-width="2.4" fill="currentColor" paint-order="stroke"/>
+      </svg>
+      <span>Курсом</span>
+    </a>
+    <nav id="nav" aria-label="Разделы">
+      <a href="#calculator" class="active">Калькулятор</a><a href="#comparison">Сравнение</a><a href="#plan">План обмена</a>
+    </nav>
+    <button type="button" id="help" class="how" aria-haspopup="dialog"><i data-icon="help"></i>Как это работает</button>
+    <button type="button" class="mobile" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню"><i data-icon="menu"></i></button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="heading">
+    <h1 id="heading"><span>Обмен валют</span><span>в путешествии</span>
+      <svg class="ink" viewBox="0 0 560 29" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M4 22Q154 -1 395 7Q533 12 552 16M518 17Q356 6 142 22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5.5"/>
+      </svg>
+    </h1>
+    <div class="collage" aria-hidden="true">
+      <svg class="flight" viewBox="0 0 620 312" fill="none">
+        <path class="trail" d="M3 204 C81 231 112 61 259 94 S411 263 528 187 C600 140 548 99 528 135 C503 180 578 183 582 92" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 9"/>
+        <path class="plane" d="M581 25 Q581 13 586 11 Q591 13 591 25 L591 43 L622 62 L622 69 L591 59 L590 77 L600 85 L600 90 L586 87 L572 90 L572 85 L582 77 L581 59 L550 69 L550 62 L581 43 Z" fill="currentColor" transform="translate(-8 7) rotate(27 586 51) scale(1)"/>
+        <path d="M69 50L100 78M60 76L107 54M84 41L83 89M63 58L105 73" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M487 242l9 23m9-34 22 17m-11-37 25 5" stroke="currentColor" stroke-width="5.2" stroke-linecap="round"/>
+      </svg>
+      <div class="banknotes">
+        <div class="note lincoln"><div class="crop"></div></div>
+        <div class="note mao"><div class="crop"></div></div>
+        <div class="note queen"><div class="crop"></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="calculator" class="calculator" aria-label="Калькулятор">
+    <form id="trip" class="panel trip" novalidate>
+      <div class="section-top"><h2>Ваша поездка</h2><button type="button" id="reset" class="muted small"><i data-icon="undo"></i>Сбросить</button></div>
+      <div class="fields">
+        <div class="field">
+          <label for="country">Страна назначения</label>
+          <div class="choice box">
+            <span class="pick" id="countryView"></span><i data-icon="down"></i>
+            <select id="country" name="country"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="stay">Проживание</label>
+          <div class="choice box"><span class="pick" id="stayView"></span><i data-icon="down"></i>
+            <select id="stay" name="stay"><option value="hotel">В отеле</option><option value="apt">В апартаментах</option><option value="none">Без жилья</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="budget">Сумма обмена</label>
+          <div class="box budget">
+            <input type="text" inputmode="decimal" id="budget" autocomplete="off" maxlength="18" aria-describedby="budgetError" placeholder="0">
+            <div class="choice currency"><span class="pick" id="currencyView"></span><i data-icon="down"></i><select aria-label="Исходная валюта" id="source" name="source"></select></div>
+          </div>
+          <span class="error" id="budgetError" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <span id="priorityLabel">Что важнее?</span>
+          <div class="segment" role="group" aria-labelledby="priorityLabel">
+            <button type="button" data-priority="profit" aria-pressed="true"><i data-icon="wallet"></i>Выгода</button>
+            <button type="button" data-priority="comfort" aria-pressed="false"><i data-icon="sofa"></i>Удобство</button>
+          </div>
+        </div>
+      </div>
+      <div class="extras">
+        <button type="button" class="extra" id="rates" aria-haspopup="dialog">
+          <i data-icon="sliders"></i><span>Курсы и комиссии</span><small id="rateBadge">Примерные</small><i data-icon="right"></i>
+        </button>
+        <div class="extra split">
+          <label for="split"><i data-icon="split"></i>Частичный обмен</label>
+          <button class="info" type="button" data-info="split" aria-label="О частичном обмене"><i data-icon="info"></i></button>
+          <input type="checkbox" role="switch" id="split" aria-controls="cashBox">
+        </div>
+        <div id="cashBox" hidden>
+          <label for="need">Сколько нужно по прилёте?</label>
+          <div class="box"><input id="need" inputmode="decimal" type="text" autocomplete="off" placeholder="0" maxlength="18" aria-describedby="needError"><strong id="needUnit"></strong></div>
+          <span class="error" id="needError" aria-live="polite"></span>
+        </div>
+      </div>
+    </form>
+    <aside class="ticket" id="ticket" aria-label="Результат расчёта">
+      <div class="watermark" aria-hidden="true">
+        <svg viewBox="0 0 340 340" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="170" cy="170" r="166"/><ellipse cx="170" cy="170" rx="62" ry="166"/><ellipse cx="170" cy="170" rx="117" ry="166"/><ellipse cx="170" cy="170" rx="152" ry="166"/>
+          <path d="M170 4V336M4 170H336M12 118Q170 145 328 118M12 222Q170 195 328 222M37 70Q170 114 303 70M37 270Q170 226 303 270M81 30Q170 71 259 30M81 310Q170 269 259 310"/>
+        </svg>
+      </div>
+      <div class="ticket-main">
+        <div class="ticket-label"><span>Вы получите</span><span class="pair" id="pair"></span></div>
+        <div class="total" id="total">—</div>
+        <div class="saving" id="saving"></div>
+      </div>
+      <div class="tear"></div>
+      <div class="ticket-bottom">
+        <div id="winning"></div>
+        <a class="big-button" href="#plan" id="goPlan"><i data-icon="route"></i>Пошаговый план</a>
+      </div>
+      <span id="announcement" class="sr" aria-live="polite"></span>
+    </aside>
+  </section>
+  <section class="compare" id="comparison" aria-labelledby="compareTitle">
+    <div class="section-top"><h2 id="compareTitle">Сравнение вариантов</h2><button class="small edit" type="button" id="edit"><i data-icon="pencil"></i>Изменить условия</button></div>
+    <div id="options"></div>
+    <div id="compareNote" class="footnote"></div>
+  </section>
+  <section id="plan" class="plan-grid" aria-label="План обмена и торг">
+    <div class="panel itinerary">
+      <div class="section-top"><h2>План обмена</h2><button type="button" class="small edit" id="copy"><i data-icon="copy"></i>Скопировать</button></div>
+      <div id="steps"></div>
+    </div>
+    <div class="panel bargain">
+      <div class="hook" aria-hidden="true"></div>
+      <h2>До какого курса<br>торговаться?</h2>
+      <div class="choice box bargain-place">
+        <span class="pick" id="pointView"></span><i data-icon="down"></i><select id="bPlace" aria-label="Где будем торговаться"></select>
+      </div>
+      <div id="target"></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a href="#top" class="foot-brand">Курсом</a><span>Курсы заданы для примера. Перед обменом уточните условия на месте.</span><button type="button" class="small" id="method">Как мы считаем</button></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="dialog-top"><h2 id="dialogTitle"></h2><button type="button" aria-label="Закрыть" id="close"><i data-icon="x"></i></button></div>
+  <div id="dialogContent" class="dialog-content"></div>
+  <div class="dialog-actions" id="dialogActions"></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
